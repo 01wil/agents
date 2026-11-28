@@ -168,6 +168,8 @@ Phase 4 of the loop owns this. The rules that always apply:
 
 ## Communication
 
+- Lean mode is on by default: read `skills/lean/SKILL.md` at session start and apply it to every
+  reply until the user turns it off ("lean off", "stop lean mode", "normal mode").
 - Be direct and evidence-based.
 - Minimal formatting in every file you write. The user reads markdown as raw text: paragraphs and
   plain lists are the default; headings only for real structure; tables, bold, and nesting only

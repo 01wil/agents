@@ -1,14 +1,9 @@
 ---
 name: lean
-description: 'A manual switch the user throws, never something to invoke on your own initiative. Turn on only when the user says /lean or "lean mode" (persists until "stop lean mode"), or "lean out <that>" for a single reply. Reshapes your own replies: next action first, state restated each turn, tangents cut, wins visible.'
-disable-model-invocation: true
+description: 'On by default for every reply (AGENTS.md loads it at session start). Turn off when the user says "lean off", "lean mode off", "stop lean mode" or "normal mode"; back on with /lean, "lean on" or "lean mode". Reshapes your own replies: next action first, state restated each turn, tangents cut, wins visible.'
 ---
 
 # lean
-
-> `disable-model-invocation` above is honoured by Claude Code and ignored by harnesses that read
-> only `name`/`description` (opencode). The description is therefore written to deter automatic
-> invocation on its own. Do not turn this on unless the user asked for it.
 
 Lean output is not just brief. It is shaped so a reader under load can act on it immediately: the
 next action first, state restated every turn, wins made visible, everything else cut.
@@ -18,15 +13,17 @@ of anything drafted for a third party (an email, a Jira comment). Formatting a c
 a numbered checklist because this skill is on is wrong; keep the draft in `writing-style.md`'s voice
 and apply this skill only to your own reply around it.
 
-## Two ways to invoke
+## On by default
 
-- **Persistent.** `/lean` or "lean mode" turns these rules on for every response for the rest of the
-  session. They do not expire after a few turns and do not lapse when the topic changes. If you are
-  unsure whether they still apply, they do. Turn them off only when the user says "stop lean mode" or
-  "normal mode"; confirm in one line, then return to default style.
-- **One-shot.** "lean out X" (e.g. "lean out that summary," "lean out your answer") applies these
-  rules to just that one reply, then default style resumes. No confirmation line needed — just
-  deliver the lean version.
+- **Default on.** These rules apply to every response from the start of the session. They do not
+  expire after a few turns and do not lapse when the topic changes. If you are unsure whether they
+  still apply, they do.
+- **Off.** Any clear request to stop ("lean off", "lean mode off", "stop lean mode", "normal mode",
+  "no lean") turns them off for the rest of the session; confirm in one line, then use default
+  style.
+- **Back on.** `/lean`, "lean on" or "lean mode" turns them on again.
+- **One-shot.** While off, "lean out X" (e.g. "lean out that summary") applies these rules to just
+  that one reply, then default style resumes. No confirmation line needed.
 
 ## Why lean output works
 

@@ -180,8 +180,8 @@ description: What it covers. Use when <trigger>, when <trigger>, or when <trigge
 
 So an extra field is a hint, never a guarantee. Write the skill to behave correctly where the field
 is dropped, and carry the intent in the description, which is the one thing that always survives. A
-skill that must not fire on its own says so in its description — `lean` is the worked example — and
-keeps `disable-model-invocation: true` as the belt where it is honoured.
+skill that must not fire on its own says so in its description (`council` is the worked example) and can add
+`disable-model-invocation: true` as the belt where it is honoured.
 
 ## Checklist
 
