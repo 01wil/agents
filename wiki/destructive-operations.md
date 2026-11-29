@@ -1,6 +1,6 @@
 ---
 name: destructive-operations
-description: MANDATORY safety protocol before ANY destructive or irreversible operation. Read BEFORE writing or running DELETE, UPDATE, INSERT, TRUNCATE, DROP, ALTER, MERGE, rm, mv, git reset/rebase/push --force, file overwrites, or any command that can destroy data or remove access, mappings, or credentials or anything that cant be restored. Also read before running ANY writing SQL against ANY server (never judge a server by its name), before using SET PARSEONLY or SET NOEXEC as a safety net, and whenever a task involves databases holding production or business-critical data.
+description: MANDATORY safety protocol before ANY destructive or irreversible operation. Read BEFORE writing or running DELETE, UPDATE, INSERT, TRUNCATE, DROP, ALTER, MERGE, rm, mv, git reset/rebase/push --force, file overwrites, or any command that can destroy data or remove access, mappings, or credentials or anything that cant be restored. Also read before deleting, re-cloning, resetting, or replacing a whole project or work folder, because that takes the local-only notes/ folder with it. Also read before running ANY writing SQL against ANY server (never judge a server by its name), before using SET PARSEONLY or SET NOEXEC as a safety net, and whenever a task involves databases holding production or business-critical data.
 ---
 
 # Destructive Operations — Mandatory Protocol
@@ -276,6 +276,7 @@ Same principle: **prove it, back it up, or don't run it.**
 |---|---|
 | `rm`, `rm -rf` | Never. Move to a `trash/` folder, or ask. Deleting files is not the agent's call. |
 | Anything in a project's `notes/` folder | **Never delete, ever.** Received material and working files are the project's memory (folder-structure.md). Filing = move only. |
+| Deleting, re-cloning, resetting or replacing a project folder that contains `notes/` | Ask whether to archive notes/ first, every time. See "Operations that take notes/ with them" below. |
 | `mv` over an existing path | Check the destination first (`ls`, `test -e`). |
 | Overwriting a file (`Write`, `>`) | Read it first. Never blind-overwrite a file you have not read. |
 | `git reset --hard`, `git clean` | Never without explicit approval; discards uncommitted work. |
@@ -301,6 +302,42 @@ Same principle: **prove it, back it up, or don't run it.**
 
 **Never delete anything the user might want.** The user's standing instruction is: never delete,
 ask before cleaning up, there may be a reason something looks odd.
+
+---
+
+## Operations that take notes/ with them
+
+notes/ is a local-only repo with no upstream (folder-structure.md). Its history exists in that one
+folder and nowhere else, so anything that removes the folder destroys it for good. It may also hold
+secrets or employer-confidential material, which is why pushing it somewhere is never the fix.
+
+Operations that do this without looking like a notes/ deletion:
+- deleting the project or work folder, or `rm -rf` on any parent of notes/
+- re-cloning or re-pulling a project into the same place ("start fresh", "nuke and re-clone")
+- replacing the folder with a fresh checkout, template, or extracted archive
+- `git clean -fdx`, `git reset --hard` or `git checkout .` in a repo whose tree contains notes/
+- `mv` of the project over another path, or moving another folder over it
+- wiping a disk, VM, container, or user profile that holds the project
+
+Before any of these, stop and ask, every time, even when the operation itself is approved. Approval
+to reset the project is not approval to lose notes/. Ask in plain words:
+
+> This would delete notes/ in <project>. It is local-only and cannot be restored. Archive it to
+> <path> first and restore it into the project afterwards?
+
+If the user says yes:
+1. Archive by copy, never by move, including `.git`:
+   `cp -a <project>/notes ~/notes-archive/<project>-notes-<YYYYMMDD-HHMM>`. Default location is
+   `~/notes-archive/`, local disk, outside the folder being destroyed. Never a synced, cloud, shared
+   or public location unless the user names it.
+2. Verify the copy before going on: the file counts match (`find <dir> -type f | wc -l` on both) and
+   `git -C <archive> log -1` shows the same commit as the original.
+3. Only then run the destructive operation.
+4. Afterwards, ask whether to restore notes/ into the new project. Restore by copy. If the new
+   checkout already has a notes/, do not overwrite it; show both and ask.
+5. Keep the archive. It is a backup; never delete it, even after a successful restore.
+
+If the user says no, that answer covers this one operation only. Ask again next time.
 
 ---
 

@@ -92,6 +92,8 @@ No plan.md, questions.md, or analysis.md — state-format.md explains where each
   a sibling, not a child; keep them as two separate folders so the repos never entangle.
 - notes/ — its own git repo (`git init` inside it, after asking). Local only, never an upstream. It
   versions the working files and received material so their history survives without leaking.
+  Because nothing else holds a copy, deleting or re-cloning the project destroys it: archive it
+  first (destructive-operations.md, "Operations that take notes/ with them").
 
 Commit notes/ as the meta files change; commit src/ per the loop.
 

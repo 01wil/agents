@@ -40,6 +40,10 @@ Before writing or running **any** `DELETE`, `UPDATE`, `INSERT`, `TRUNCATE`, `DRO
 delete anything — ask first, every time. If the user said wait, wait.** Treat every write to a
 real system as if it were money; the user is personally accountable for lost production data.
 
+Anything that deletes, re-clones, resets or replaces a project folder also deletes its local-only
+`notes/`, which has no other copy. Ask whether to archive notes/ first and restore it afterwards,
+every time, even when the operation itself is approved (`wiki/destructive-operations.md`).
+
 ## The Loop — before writing any code
 
 Every task that writes or changes code, SQL, scripts, config, or deployment state — one-line fixes
