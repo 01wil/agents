@@ -23,6 +23,8 @@ portable rules.
    genuinely enumerating things (causes, open questions, required permissions). No tables, no
    bold-for-emphasis scattered through sentences, no headings unless the mail is long enough to
    really need them — and then a plain line of text, not `##`.
+   Hand the draft over in one fenced code block, ready to paste with no editing (AGENTS.md,
+   "Communication").
 2. **Match register to recipient.** A close colleague you chat with daily gets a looser, lower-key
    register than an email to management or another department. Keep whatever casing and greeting
    convention the user actually uses for each; the local file records the specifics. The register

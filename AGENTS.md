@@ -178,6 +178,12 @@ Phase 4 of the loop owns this. The rules that always apply:
 - Minimal formatting in every file you write. The user reads markdown as raw text: paragraphs and
   plain lists are the default; headings only for real structure; tables, bold, and nesting only
   when they genuinely earn their symbols.
+- Text the user will paste somewhere else (a mail, a chat message, a ticket comment, a form field, a
+  commit message) goes in one fenced code block, formatted for where it lands: plain text with no
+  markdown for mail, chat and forms; markdown only when the target renders it (a GitHub PR or
+  issue, a README). Nothing in the block the user has to delete or fix: no bold, headings, bullet
+  symbols the target won't render, placeholder brackets, quotes around it, or commentary. Notes
+  about the text go outside the block.
 - For implementation tasks, summarize behavior changed, important decisions, and verification.
 - For reviews, present actionable findings first, ordered by severity, with file and line references.
 - Distinguish confirmed facts from assumptions and residual risks.
