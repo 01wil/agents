@@ -84,6 +84,13 @@ Delegate when the work is independent of the next step, returns bulk output wher
 conclusion matters, is mechanical, or needs a second opinion. Do it yourself when briefing would
 take longer than the work, or when it needs context a short brief cannot carry.
 
+Match the model to the task, in both directions. The session model is mid-range on purpose and
+handles most work itself. When the work needs more intelligence than it has, call a strong subagent
+rather than grinding on. When the work is cheap-tier, hand it to a cheap subagent even if you could
+do it yourself: a strong model spending tokens on grep is a cost bug. When you are unsure whether
+the extra cost is worth it, ask the user first, in one line with the tradeoff. In opencode the
+tiers are the `cheap` and `strong` subagents.
+
 Pick the lowest tier that can finish the task successfully:
 - Cheap: search, grep-and-report, reading logs, listing, mechanical renames, boilerplate, running a
   command and summarizing the output.
@@ -94,6 +101,13 @@ Pick the lowest tier that can finish the task successfully:
 
 A failed cheap run costs more than a correct mid run. When a result fails verification, retry one
 tier up, not at the same tier.
+
+Verify at the level of the risk. Routine work: your own spot-check. Work where a miss is expensive
+(a subtle bug fix, a design, a migration): a strong subagent reviews the result read-only before you
+call it done. Critical work (security, auth, permissions, data loss, anything touching production,
+anything irreversible): run the council before finishing. Skip a check only for a concrete reason
+(trivial diff, council unreachable, cost out of proportion), and say so to the user and get a
+go-ahead, as the rule in Core Behavior says.
 
 Parallelize by default. Split into independent units and launch them all in one message. Writers
 get disjoint file sets or separate worktrees (`using-git-worktrees`). Never edit files a running
@@ -108,7 +122,8 @@ A subagent's report is a claim. Spot-check it against the code before relying on
 session merges, runs final verification, and starts dev servers.
 
 Review loops: 3 rounds. Extend to 5 only for security or data loss. Stop when a round returns only
-nits. When the user says "council", the `council` skill runs the review across three providers.
+nits. When the user says "council", or the work is critical (above), the `council` skill runs the
+review across three providers.
 
 ## End of Turn — Maintenance Checklist
 

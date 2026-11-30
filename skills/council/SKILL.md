@@ -1,13 +1,13 @@
 ---
 name: council
-description: A manual switch the user throws, never something to invoke on your own initiative. Use only when the user says "council". Runs a review across three strong models from three different providers in parallel and loops with fixes until they agree. Costly by design; for high-stakes changes.
+description: Runs a review across three strong models from three different providers in parallel and loops with fixes until they agree. Use when the user says "council", or before finishing critical work (security, auth, permissions, data loss, production, anything irreversible) as AGENTS.md requires. Costly by design; skip it only for a concrete reason the user has approved.
 ---
 
 # council
 
 Three reviewers from three providers disagree in different places than one model does. Use that to
-test a change before it ships. The user must ask for it: three flagship models at high effort is
-not a default.
+test a change before it ships. Three flagship models at high effort is not a default: run it when
+the user asks, or when the work is critical (AGENTS.md, "Delegating to subagents").
 
 ## Before you start
 
