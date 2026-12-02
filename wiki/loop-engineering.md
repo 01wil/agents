@@ -59,6 +59,16 @@ work expands until someone gets bored. With them, the loop terminates.
 For a bug, run `systematic-debugging` first. You cannot specify a fix for a cause you have not
 found.
 
+A **fresh-context** pass is optional, and worth it for a spec with real consequence — the same
+surfaces the Adversary pass guards (§3), plus a public contract. Before confirming the criteria,
+have an independent reader — a subagent when the
+harness can spawn one — see only the written spec and the code, not this conversation, and read back
+the unstated assumptions: what the spec takes for granted, what it leaves undefined at a boundary,
+where it assumes the code does something it may not. The conversation primed you to read the spec
+the way you meant it; a reader without that priming sees the gaps you cannot. Fold the real gaps
+into the criteria, then confirm. This checks the spec before any code; the Adversary pass later
+attacks the implementation.
+
 ## 2. Implement
 
 The minimal implementation that satisfies the acceptance criteria. Then stop.
