@@ -1,7 +1,6 @@
 ---
 name: brief
-description: A manual switch the user throws, never something to invoke on your own initiative. Turn on only when the user says "brief", "brief this", "brief that", or "brief <topic>". Produces a fixed 10-line situation brief - what the work is, where it stands, what is open, what happens next - readable at a glance in under a minute.
-disable-model-invocation: true
+description: The user's 10-line situation brief. Use whenever the user asks for a brief in any wording - "brief", "brief me", "give me a brief", "brief this", "brief <topic>". Not for the short status at session start. Produces a fixed shape - what the work is, where it stands, what is open, the next action.
 ---
 
 # brief
@@ -10,8 +9,8 @@ A one-minute read that puts the user back on top of a topic. Not a summary of th
 the **current state of the work**, in a shape that never changes, so the eye finds each field in
 the same place every time.
 
-Trigger: the user types `brief`, `brief this`, `brief that`, or `brief <topic>`. Nothing else.
-Without a topic, brief the work folder of the current session.
+Trigger: the user asks for a brief, in any wording. Never on your own initiative. Without a topic,
+brief the work folder of the current session; with no work folder, brief the topic of this session.
 
 ## Where the content comes from
 

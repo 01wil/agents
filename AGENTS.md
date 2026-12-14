@@ -27,7 +27,8 @@ in an existing work folder:
 1. Read `wiki/INDEX.md` and, when it exists, `wiki/knowledge/INDEX.md`. Load only the entries whose
    server, tool, table, or topic the task names.
 2. Read `notes/state.md` (blockers, todos, log) and `notes/requirements.md` (the contract).
-3. Give a 5-line brief: where things stand, the next action, any blocker.
+3. Give a short status (3 lines at most): where things stand, the next action, any blocker. This
+   is not the brief; the 10-line brief is the `brief` skill and runs only when the user asks for one.
 4. For a new or messy folder, follow `wiki/folder-structure.md` before doing anything else.
 
 ## STOP — Destructive Operations
@@ -134,6 +135,8 @@ The files are the only memory. Before finishing:
   one always-write exception; everything else below is propose-then-wait.
 - **Shorthand:** when the user says "put into state", "add to state", or just "state", that means
   write it to `notes/state.md` immediately, no questions.
+- **Shorthand:** "brief" in any wording means run `skills/brief/SKILL.md`. "plan" as the last word
+  of a message, or alone, means run `skills/plan-check/SKILL.md` on that message or the one before.
 - **Durable lesson?** — if the work taught a reusable convention, gotcha, or a skill trigger that
   misfired, offer the smallest edit to the file that owns it. Route it: a general or about-the-user
   lesson goes to the portable wiki; an environment/employer/machine-specific fact goes to the
