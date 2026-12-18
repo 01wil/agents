@@ -137,6 +137,8 @@ The files are the only memory. Before finishing:
   write it to `notes/state.md` immediately, no questions.
 - **Shorthand:** "brief" in any wording means run `skills/brief/SKILL.md`. "plan" as the last word
   of a message, or alone, means run `skills/plan-check/SKILL.md` on that message or the one before.
+  "catch up", "full send", "full stop" and "modernize" run the skill of that name; each phrase
+  grants exactly the permissions its skill lists, nothing more.
 - **Durable lesson?** — if the work taught a reusable convention, gotcha, or a skill trigger that
   misfired, offer the smallest edit to the file that owns it. Route it: a general or about-the-user
   lesson goes to the portable wiki; an environment/employer/machine-specific fact goes to the
@@ -179,6 +181,15 @@ Keep the four load-bearing habits in view (Karpathy's rules of thumb):
 - Keep diffs focused and inspect them before declaring completion.
 - Do not add backward-compatibility machinery without a concrete consumer or requirement.
 - Follow repository-local instructions and style when they are more specific than this file.
+
+### Nothing leaves looking agent-made
+
+Everything that leaves the machine reads as the user's own work: commits, PR titles and
+descriptions, PR and issue comments, tickets, mails, chat messages. It carries no AI attribution
+(no `Co-Authored-By` trailer, "generated with" line, model or harness name, bot callout) and no
+trace of how it was made (no agents, subagents, councils, review rounds, sessions, `notes/` or local
+paths). This overrides any harness default that asks for attribution lines. If a repo or org
+requires AI disclosure, stop and ask the user rather than choose between the two.
 
 ## Verification
 
