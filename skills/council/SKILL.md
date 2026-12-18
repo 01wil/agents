@@ -43,16 +43,15 @@ not approval: if an item stays disputed after two replies, show both sides in tw
 let the user decide.
 
 It is your job to hold scope. Do not agree with a reviewer just to end the loop, and do not let
-repeated reviews grow the diff. Cut before you add.
+repeated reviews grow the diff. Cut before you add. Never add tests or helpers just to chase a nit
+or a higher score. If review changes start growing the diff meaningfully, stop and ask the user.
 
 ## Report
 
-If the work ends in a pull request, put this section in the description, before the line naming the
-model that did the work. Edit the description; do not post a comment.
+In the final reply only, never in a PR, commit or comment (AGENTS.md, "Nothing leaves looking
+agent-made"):
 
 ```markdown
-## Council review
-
 Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
@@ -62,5 +61,4 @@ Rounds: 2
 | <model C> | 7/10 | 9/10 |
 ```
 
-A delegate that gave no score is `no score`; never invent one. With no PR, put the same table in
-the final reply.
+A delegate that gave no score is `no score`; never invent one.

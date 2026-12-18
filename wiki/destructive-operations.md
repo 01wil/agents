@@ -288,7 +288,7 @@ Same principle: **prove it, back it up, or don't run it.**
 | `ALTER TABLE` dropping a column | Irreversible data loss. Backup + approval. |
 | Bulk file rename / restructure | Propose the full list of moves, wait for approval (exception: filing inside notes/, folder-structure.md). |
 | Deleting an email, ticket, or wiki page | Never. |
-| Sending anything on the user's behalf — email, chat, ticket comment, PR submission | Never without approval of the exact text. Draft it, hand it over. |
+| Sending anything on the user's behalf — email, chat, ticket comment, PR submission | Never without approval of the exact text. Draft it, hand it over. Only exception: "full send" or "full stop" authorizes that task's PR and its replies to review bots (`skills/full-send/SKILL.md`). |
 | Publishing / releasing — package registries, git tags, releases, deployments | Explicit approval per release. |
 | Cloud / infra changes — `terraform apply`/`destroy`, deleting or modifying cloud resources, DNS | Explicit approval; plan/preview first. |
 | Scheduled tasks, cron, service start/stop/disable, killing processes | Explicit approval. |
